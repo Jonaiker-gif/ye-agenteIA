@@ -1,0 +1,5 @@
+agno[os]
+google-genai
+ddgs
+beautifulsoup4
+chromadb

@@ -1,0 +1,27 @@
+# Credenciales y configuración local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Entorno y artefactos de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Dependencias y salida de Next.js
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+
+# Datos locales y archivos de trabajo
+ye_knowledge_db/
+ye_sessions.db*
+/sources/
+/tmp/
+/output/
+~$*
+.DS_Store
