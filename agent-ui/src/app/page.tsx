@@ -454,12 +454,12 @@ export default function Home() {
               <div className="welcome-orb"><Music2 size={27} /></div>
               <p className="eyebrow">MÚSICA, CON OÍDO Y CONTEXTO</p>
               <h1>¿Qué quieres<br />escuchar hoy?</h1>
-              <p className="muted welcome-copy">Explora artistas, géneros y canciones. Puedo buscar en la web y consultar mis fuentes musicales.</p>
+              <p className="muted welcome-copy">Explora artistas, géneros y canciones. Puedo consultar mis fuentes musicales y buscar grabaciones en el catálogo.</p>
               <div className="suggestion-grid">
                 {[
                   'Recomiéndame música ecuatoriana y enlaza tus fuentes.',
                   '¿Qué hace especial el sonido de Kanye West?',
-                  'Lee una página y resume sus datos principales.'
+                  'Busca tres canciones de Julio Jaramillo en iTunes.'
                 ].map((suggestion) => <button key={suggestion} onClick={() => setInput(suggestion)}>{suggestion}<span>↗</span></button>)}
               </div>
             </div>

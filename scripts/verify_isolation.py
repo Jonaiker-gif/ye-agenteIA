@@ -83,7 +83,8 @@ async def main():
     private_path = Path("output/private/cuenta-prueba.json")
     account = json.loads(private_path.read_text(encoding="utf-8"))
     report = {}
-    async with httpx.AsyncClient(base_url="http://127.0.0.1:3000", timeout=180) as client:
+    app_url = os.getenv("VERIFY_APP_URL", "http://127.0.0.1:3000").rstrip("/")
+    async with httpx.AsyncClient(base_url=app_url, timeout=180) as client:
         login = await client.post("/api/auth/login", json={"username": account["email"], "password": account["password"]})
         assert login.status_code == 200, f"Inicio de sesión HTTP {login.status_code}"
         assert client.cookies.get("ye_access_token"), "Falta la cookie HTTP-only."
@@ -128,7 +129,8 @@ async def main():
         report["api"] = {"login": 200, "foreign_access": checks, "history_reopened": True,
                          "continuation_remembers_preference": True}
     report["postgres_rls"] = await verify_database(settings, first_user, first_session, second_user, second_session)
-    path = Path("output/verification/isolation.json")
+    report["application_url"] = app_url
+    path = Path("output/verification/production.json" if app_url.startswith("https://") else "output/verification/isolation.json")
     path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(report, indent=2, ensure_ascii=False))
 
