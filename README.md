@@ -4,6 +4,14 @@ Práctica #3: agente en español sobre música ecuatoriana y otros artistas. Usa
 `create_agent`, RAG con PostgreSQL/pgvector, una herramienta de iTunes, Supabase Auth
 y memoria persistente de LangGraph. La interfaz propia es Next.js.
 
+**Aplicación publicada:** https://ye-agenteia.onrender.com
+
+**Demostración:** [video de producción, 67 segundos](docs/ye-demostracion-produccion.mp4)
+
+La cuenta del docente se entrega por separado; sus credenciales no se publican en
+este repositorio. El [registro de verificación](docs/verification.md) documenta las
+pruebas de RAG, catálogo, sesiones y aislamiento realizadas contra la URL pública.
+
 ## Arquitectura
 
 ```mermaid

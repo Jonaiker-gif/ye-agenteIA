@@ -35,6 +35,12 @@ Límites encontrados: el correo integrado de Supabase devolvió
 administrativo sin desactivar la confirmación global. Gemini 4 Hydrogen devolvió
 503 por alta demanda; Gemini 3.5 Flash-Lite completó las pruebas de herramientas.
 
-Este registro corresponde a la verificación local con servicios cloud. La URL
-pública de Render y las capturas de producción se documentarán después del
-despliegue efectivo.
+La aplicación se desplegó y verificó en https://ye-agenteia.onrender.com con el
+commit de aplicación `e459912`. Las pruebas se repitieron contra esa URL: login
+200, historial y continuidad correctos, y acceso cruzado rechazado con 404. La
+configuración Site URL de Supabase Auth apunta a la aplicación pública.
+
+Se grabó una demostración real de 67 segundos, subtitulada y sin audio. El correo
+personal de la cuenta se oculta en la copia pública del video. Las capturas y el
+informe privado están en `output/`; el video publicable está en
+`docs/ye-demostracion-produccion.mp4`.
