@@ -17,7 +17,7 @@ LIME = colors.HexColor("#c8f36b")
 INK = colors.HexColor("#111820")
 MUTED = colors.HexColor("#566373")
 URL = "https://ye-agenteia.onrender.com"
-REPO = "https://github.com/Jonaiker-gif/ye-agenteIA/tree/codex/langchain-rag-cloud"
+REPO = "https://github.com/Jonaiker-gif/ye-agenteIA"
 
 
 def main():
@@ -137,10 +137,10 @@ def main():
     p("El backend valida el JWT con Supabase y establece la identidad por conexión; la limpia al devolverla al pool. RLS relaciona los checkpoints con el propietario de la conversación. El contenido recuperado se trata como dato no confiable, no como instrucciones. Las herramientas no pueden ejecutar código, enviar mensajes o modificar cuentas.")
 
     title(6, "Despliegue y pruebas de producción")
-    p(f'<b>Aplicación:</b> <link href="{URL}" color="#285a20">{URL}</link><br/><b>Repositorio:</b> <link href="{REPO}" color="#285a20">rama codex/langchain-rag-cloud</link>')
+    p(f'<b>Aplicación:</b> <link href="{URL}" color="#285a20">{URL}</link><br/><b>Repositorio:</b> <link href="{REPO}" color="#285a20">repositorio principal (main)</link>')
     p("El Dockerfile compila Next.js en modo standalone e instala el backend con versiones fijadas. Ambos procesos se ejecutan como usuario sin privilegios. Render publica Next.js y comprueba /api/health; FastAPI permanece en 127.0.0.1:7777.")
-    figure("render-publicado.jpg", "Figura 5. Servicio Docker publicado en Render, plan Free. La versión comprobada contiene el commit e459912; el despliegue anterior también había completado sus pruebas.", 195)
-    p("<b>Secuencia:</b> publicar la rama revisada; seleccionar el repositorio en Render; elegir Docker y Free; configurar las siete variables autorizadas; usar /api/health; desplegar y verificar la URL. El rol de ingesta y las contraseñas de prueba se excluyeron de las variables del servicio. Supabase Auth quedó configurado para usar la URL pública como Site URL.")
+    figure("render-publicado.jpg", "Figura 5. Servicio Docker publicado en Render, plan Free, conectado a la rama principal main.", 195)
+    p("<b>Secuencia:</b> integrar los cambios verificados en main; seleccionar esa rama en Render; elegir Docker y Free; configurar las siete variables autorizadas; usar /api/health; desplegar y verificar la URL. El rol de ingesta y las contraseñas de prueba se excluyeron de las variables del servicio. Supabase Auth quedó configurado para usar la URL pública como Site URL.")
     table([["Verificación", "Resultado"], ["Compilación local", "Next.js, ESLint y TypeScript aprobados"], ["Pruebas automatizadas", "Nueve pruebas pytest aprobadas; GitHub Actions completado con éxito"], ["URL pública", "Login HTTP 200, historial reabierto y preferencia recordada"], ["Acceso cruzado en producción", "Historial, modificación y ejecución ajena: HTTP 404"], ["Secretos", "Archivos publicables comprobados contra las credenciales privadas locales"]])
     p("Para registro público de personas externas debe configurarse SMTP propio o un Send Email hook. El correo integrado está limitado; la cuenta del docente ya permite evaluar el agente desplegado.")
 

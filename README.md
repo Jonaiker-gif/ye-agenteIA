@@ -6,6 +6,8 @@ y memoria persistente de LangGraph. La interfaz propia es Next.js.
 
 **Aplicación publicada:** https://ye-agenteia.onrender.com
 
+El código entregado y el despliegue de Render utilizan la rama principal `main`.
+
 **Demostración:** [video de producción, 67 segundos](docs/ye-demostracion-produccion.mp4)
 
 La cuenta del docente se entrega por separado; sus credenciales no se publican en
