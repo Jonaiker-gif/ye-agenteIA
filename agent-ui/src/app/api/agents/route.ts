@@ -12,7 +12,7 @@ export async function GET() {
       return NextResponse.json({ error: 'Inicia sesión para continuar.' }, { status: 401 })
     }
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'No se pudo consultar Agno.' },
+      { error: error instanceof Error ? error.message : 'No se pudo consultar Ye.' },
       { status: 503 }
     )
   }

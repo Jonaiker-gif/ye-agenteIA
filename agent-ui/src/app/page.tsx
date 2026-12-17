@@ -19,7 +19,7 @@ type ChatMessage = {
   createdAt: string
   error?: boolean
 }
-type AgnoEvent = {
+type AgentEvent = {
   event?: string
   content?: unknown
   error?: unknown
@@ -85,7 +85,7 @@ function toChatMessages(value: unknown): ChatMessage[] {
   return messages
 }
 
-function eventMessage(event: AgnoEvent): string | null {
+function eventMessage(event: AgentEvent): string | null {
   const type = event.event || ''
   const toolName = event.tool?.tool_name || event.tools?.[0]?.tool_name
   if (type === 'RunStarted') return 'Ye está pensando…'
@@ -110,6 +110,7 @@ export default function Home() {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [loginError, setLoginError] = useState('')
+  const [signup, setSignup] = useState(false)
   const [sessions, setSessions] = useState<Session[]>([])
   const [activeSession, setActiveSession] = useState<Session | null>(null)
   const [messages, setMessages] = useState<ChatMessage[]>([])
@@ -192,7 +193,7 @@ export default function Home() {
     })
     if (!response.ok) throw new Error(await readError(response))
     const created = await response.json() as Session
-    if (!created.session_id) throw new Error('Agno no devolvió el identificador de la conversación.')
+    if (!created.session_id) throw new Error('No se recibió el identificador de la conversación.')
     setSessions((current) => [created, ...current.filter((item) => item.session_id !== created.session_id)])
     setActiveSession(created)
     setMessages([])
@@ -217,13 +218,18 @@ export default function Home() {
     setLoginError('')
     setIsLoading(true)
     try {
-      const response = await fetch('/api/auth/login', {
+      const response = await fetch(signup ? '/api/auth/signup' : '/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password })
       })
       if (!response.ok) throw new Error(await readError(response))
-      const data = await response.json() as User
+      const data = await response.json() as User & { confirmationRequired?: boolean; message?: string }
+      if (data.confirmationRequired) {
+        setLoginError(data.message || 'Confirma tu cuenta por correo y después inicia sesión.')
+        setSignup(false)
+        return
+      }
       setUser(data)
       setPassword('')
       setAuthState('ready')
@@ -265,7 +271,7 @@ export default function Home() {
     const data = lines.filter((line) => line.startsWith('data:')).map((line) => line.slice(5).trim()).join('\n')
     if (!data || data === '[DONE]') return
     try {
-      const event = JSON.parse(data) as AgnoEvent
+      const event = JSON.parse(data) as AgentEvent
       const eventType = event.event || eventLine || ''
       const text = responseText(event.content)
       if (eventType === 'RunContent' || eventType === 'TeamRunContent' || eventType === 'RunOutput') {
@@ -374,19 +380,20 @@ export default function Home() {
         <section className="login-card">
           <div className="brand-lockup"><span className="brand-icon"><Music2 size={23} /></span><span>YE<span className="brand-dot">.</span></span></div>
           <p className="eyebrow">TU ASISTENTE MUSICAL</p>
-          <h1>Qué gusto verte.</h1>
-          <p className="muted login-copy">Inicia sesión para conversar con Ye y recuperar tus sesiones.</p>
+          <h1>{signup ? 'Tu música empieza aquí.' : 'Qué gusto verte.'}</h1>
+          <p className="muted login-copy">{signup ? 'Crea tu cuenta para conversar con Ye y guardar tus sesiones.' : 'Inicia sesión para conversar con Ye y recuperar tus sesiones.'}</p>
           <form className="login-form" onSubmit={handleLogin}>
-            <label htmlFor="username">Usuario</label>
-            <input id="username" autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} required />
+            <label htmlFor="username">Correo electrónico</label>
+            <input id="username" type="email" autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} required />
             <label htmlFor="password">Contraseña</label>
-            <input id="password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required />
+            <input id="password" type="password" minLength={8} maxLength={128} autoComplete={signup ? 'new-password' : 'current-password'} value={password} onChange={(event) => setPassword(event.target.value)} required />
             {loginError && <p className="form-error" role="alert">{loginError}</p>}
             <button className="primary-button login-button" type="submit" disabled={isLoading}>
-              {isLoading ? 'Verificando…' : 'Iniciar sesión'}
+              {isLoading ? 'Verificando…' : signup ? 'Crear cuenta' : 'Iniciar sesión'}
             </button>
           </form>
-          <p className="login-footnote">Acceso local protegido. Tus conversaciones se guardan en este equipo.</p>
+          <button className="auth-toggle" type="button" onClick={() => { setSignup(!signup); setLoginError('') }}>{signup ? 'Ya tengo una cuenta' : 'Crear una cuenta'}</button>
+          <p className="login-footnote">Tus conversaciones son privadas. El texto se procesa con Google Gemini; evita compartir datos sensibles.</p>
         </section>
       </main>
     )
@@ -413,7 +420,7 @@ export default function Home() {
         <div className="sidebar-bottom">
           <div className="connection-card">
             <span className={`connection-dot ${agentReady ? 'online' : ''}`} />
-            <div><strong>{agentReady ? `${agentName} conectado` : 'AgentOS desconectado'}</strong><small>API de agentes · API de sesiones</small></div>
+            <div><strong>{agentReady ? `${agentName} conectado` : 'Ye desconectado'}</strong><small>Tu asistente musical</small></div>
           </div>
           <div className="user-card">
             <div className="avatar">{user?.username.slice(0, 1).toUpperCase() || 'Y'}</div>
@@ -434,7 +441,7 @@ export default function Home() {
 
         {(appError || !agentReady) && (
           <div className="notice-banner" role="status">
-            {appError || 'No encuentro el agente Ye. Comprueba que AgentOS esté activo y que su id sea «ye».'}
+            {appError || 'No se pudo conectar con Ye. Inténtalo de nuevo en un momento.'}
             <button onClick={() => void refreshWorkspace()}>Reintentar</button>
           </div>
         )}

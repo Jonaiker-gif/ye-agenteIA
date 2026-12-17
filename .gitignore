@@ -7,6 +7,8 @@
 
 # Entorno y artefactos de Python
 .venv/
+.cache/
+.pytest_cache/
 venv/
 __pycache__/
 *.py[cod]
@@ -14,6 +16,7 @@ __pycache__/
 # Dependencias y salida de Next.js
 node_modules/
 .next/
+.next-production/
 *.tsbuildinfo
 next-env.d.ts
 

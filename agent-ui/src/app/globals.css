@@ -2,6 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
+.auth-toggle {
+  display: block;
+  margin: 20px auto 0;
+  padding: 6px 12px;
+  color: #c8f36b;
+  font-size: 14px;
+  border-radius: 8px;
+}
+.auth-toggle:hover { background: rgba(200, 243, 107, 0.08); }
+
 :root {
   color-scheme: dark;
   --bg: #0b0c0e;

@@ -1,0 +1,17 @@
+.git
+.env
+.env.*
+**/.env
+**/.env.*
+**/node_modules
+**/.next
+**/.next-production
+.venv
+.cache
+.pytest_cache
+**/__pycache__
+output
+tmp
+tests
+*.db*
+ye_knowledge_db
