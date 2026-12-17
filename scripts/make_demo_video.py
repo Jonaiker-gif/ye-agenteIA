@@ -32,6 +32,7 @@ def main():
         "scale=1280:600:force_original_aspect_ratio=decrease",
         "pad=1280:720:(ow-iw)/2:64+(600-ih)/2:color=0x0b0c0e",
         "drawtext=fontfile=font.ttf:textfile=title.txt:fontcolor=0xc8f36b:fontsize=25:x=24:y=14",
+        "drawtext=fontfile=font.ttf:textfile=url.txt:fontcolor=0xb5bec8:fontsize=16:x=w-text_w-24:y=21",
         # Hide the personal email in the published demo. This overlay does not
         # change messages, sources, tool output, or test results.
         "drawbox=x=0:y=580:w=267:h=80:color=0x121417:t=fill",
